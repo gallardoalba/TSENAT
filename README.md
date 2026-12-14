@@ -54,16 +54,26 @@ Tsallis divergence enables the quantification of how fundamentally different the
 
 **Requirements:** R >= 4.5.0
 
-The easiest way to install TSENAT is through Bioconda:
+TSENAT is available from [Bioconductor](https://bioconductor.org/packages/TSENAT). Install it with `BiocManager`:
 
-```bash
-conda install -c bioconda r-tsenat
+```r
+if (!require("BiocManager", quietly = TRUE)) {
+    install.packages("BiocManager")
+}
+
+BiocManager::install("TSENAT")
 ```
 
 To install the latest development version from GitHub:
 
 ```r
 remotes::install_github("gallardoalba/TSENAT")
+```
+
+Alternatively, TSENAT can be installed through Bioconda:
+
+```bash
+conda install -c bioconda r-tsenat
 ```
 
 ## Quick Start

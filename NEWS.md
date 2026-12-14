@@ -1,3 +1,11 @@
+# TSENAT 1.0.0
+
+* **First Bioconductor release** (Bioconductor 3.24, October 2026).
+  TSENAT is now available from Bioconductor and can be installed with
+  `BiocManager::install("TSENAT")`.
+* Includes the statistical inference hardening, Salmon input integrity
+  checks, and test coverage improvements developed during the 0.99.x series.
+
 # TSENAT 0.99.35
 
 * **Statistical inference hardening** (August 2026). Main changes:
