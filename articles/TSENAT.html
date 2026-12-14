@@ -9,7 +9,8 @@
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="TSENAT: Tsallis Entropy Analysis Toolbox">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><link href="../extra.css" rel="stylesheet">
+<meta property="og:title" content="TSENAT: Tsallis Entropy Analysis Toolbox">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -19,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">TSENAT</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.99.35</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,7 +70,7 @@
 Gallardo Alba <a href="mailto:gallardoalba@pm.me" class="email">gallardoalba@pm.me</a>
 </h4>
             
-            <h4 data-toc-skip class="date">2026-08-18</h4>
+            <h4 data-toc-skip class="date">2026-12-14</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/gallardoalba/TSENAT/blob/HEAD/vignettes/TSENAT.Rmd" class="external-link"><code>vignettes/TSENAT.Rmd</code></a></small>
       <div class="d-none name"><code>TSENAT.Rmd</code></div>
@@ -127,19 +128,21 @@ and users should assess power for their own design.</p>
 <div class="section level3">
 <h3 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h3>
-<p>The easiest way to install TSENAT is through Bioconda:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="co"># Install from Bioconda</span></span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>conda install <span class="sc">-</span>c bioconda r<span class="sc">-</span>tsenat</span></code></pre></div>
-<p>To install the latest development version from GitHub:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"gallardoalba/TSENAT"</span><span class="op">)</span></span></code></pre></div>
+<p>TSENAT is available from <a href="https://bioconductor.org/packages/TSENAT" class="external-link">Bioconductor</a>.
+Install it with <code>BiocManager</code>:</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="op">!</span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">require</a></span><span class="op">(</span><span class="st"><a href="https://bioconductor.github.io/BiocManager/" class="external-link">"BiocManager"</a></span>, quietly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"BiocManager"</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="fu">BiocManager</span><span class="fu">::</span><span class="fu"><a href="https://bioconductor.github.io/BiocManager/reference/install.html" class="external-link">install</a></span><span class="op">(</span><span class="st">"TSENAT"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="quick-start">Quick Start<a class="anchor" aria-label="anchor" href="#quick-start"></a>
 </h3>
 <p>For users who want to see results quickly, here is a minimal
 workflow:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://gallardoalba.github.io/TSENAT">TSENAT</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://bioconductor.org/packages/SummarizedExperiment" class="external-link">SummarizedExperiment</a></span><span class="op">)</span></span>
 <span></span>
@@ -422,7 +425,7 @@ the switching occurs.</p>
 <h3 id="load-data-and-metadata">Load data and metadata<a class="anchor" aria-label="anchor" href="#load-data-and-metadata"></a>
 </h3>
 <p>An example dataset is included for demonstration.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Load packages</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">suppressPackageStartupMessages</a></span><span class="op">(</span><span class="op">{</span></span>
 <span>    <span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://gallardoalba.github.io/TSENAT">TSENAT</a></span><span class="op">)</span></span>
@@ -433,7 +436,7 @@ the switching occurs.</p>
 <span><span class="co"># Setup random seed for reproducibility</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span></code></pre></div>
 <p>Now we will load the example dataset and associated metadata:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Load example dataset (lazy-loaded as 'readcounts' by default)</span></span>
 <span><span class="co"># This includes SALMON preprocessing outputs:</span></span>
 <span><span class="co"># - readcounts: Salmon NumReads (raw fragment counts with EM-based ambiguity resolution)</span></span>
@@ -466,7 +469,7 @@ transcript-to-gene mapping and building the analysis object. We’ll also
 include sample metadata for improved analysis. Following Bioconductor
 best practices, we create the configuration FIRST, then pass it to the
 builder function (fail-fast principle):</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">## Configure analysis parameters first (best practice: fail-fast principle)</span></span>
 <span><span class="co">## This validates all parameters before object creation</span></span>
 <span><span class="va">config</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/TSENAT_config.html">TSENAT_config</a></span><span class="op">(</span></span>
@@ -506,7 +509,7 @@ lowly-expressed transcripts. Expression estimates of transcript isoforms
 with zero or low expression might be highly variable <span class="citation">(Jose and Lal 2013; Chakraborty 2019)</span>. For more
 details on the effect of transcript isoform prefiltering on differential
 transcript usage, see <a href="https://doi.org/10.1186/s13059-015-0862-3" class="external-link">this paper</a>.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Filter lowly-expressed transcripts</span></span>
 <span><span class="va">analysis</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/filter_analysis.html">filter_analysis</a></span><span class="op">(</span><span class="va">analysis</span>, stringency <span class="op">=</span> <span class="st">"medium"</span><span class="op">)</span></span></code></pre></div>
 <p>The <code>stringency = "medium"</code> parameter keeps transcripts
@@ -524,7 +527,7 @@ Diversity measures provide a comprehensive framework for assessing
 isoform heterogeneity at multiple scales <span class="citation">(Ramírez-Reyes et al. 2016; Gandrillon et al.
 2021)</span>. We normalize entropy to [0,1] range
 (<code>norm = TRUE</code>) for comparable cross-q assessment.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Set random seed for reproducible bootstrap CI calculations</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">12345</span><span class="op">)</span></span>
 <span></span>
@@ -598,7 +601,7 @@ with significant q×condition interactions, shows how each gene’s
 diversity pattern differs by condition across the entropic
 spectrum.</p></li>
 </ol>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Plot overall q-curve</span></span>
 <span><span class="va">p_qcurve</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/plot_diversity_spectrum.html">plot_diversity_spectrum</a></span><span class="op">(</span><span class="va">analysis</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">p_qcurve</span><span class="op">)</span></span></code></pre></div>
@@ -639,7 +642,7 @@ the entire q-spectrum for a single score per sample, and
 <code>influence_threshold = 0.75</code> designates the percentile cutoff
 above which samples are flagged (such that the top 25% most influential
 samples are reviewed).</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Perform multi-q sample influence analysis via S4 wrapper</span></span>
 <span><span class="va">analysis</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calculate_m_estimator.html">calculate_m_estimator</a></span><span class="op">(</span></span>
 <span>    <span class="va">analysis</span>,</span>
@@ -854,7 +857,7 @@ computed</strong>: with the default range normalization
 (<code>norm = TRUE</code>) the interaction is tested on range-normalized
 entropy (relative to each gene’s theoretical maximum); use
 <code>norm = 'none'</code> to test raw Tsallis entropy.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Scale-adaptive interaction test across q values using S4 wrapper</span></span>
 <span><span class="va">analysis</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calculate_sait.html">calculate_sait</a></span><span class="op">(</span></span>
 <span>    <span class="va">analysis</span>,</span>
@@ -997,7 +1000,7 @@ Under arbitrary dependence among gene p-values, prefer
 or Westfall–Young.</p>
 <p>Now we will plot the q-curve profile for the top genes identified by
 the scale-adaptive interaction test.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Plot q-curve profiles for the top 4 genes using the S4 wrapper</span></span>
 <span><span class="va">combined_plot</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/plot_sait.html">plot_sait</a></span><span class="op">(</span></span>
 <span>    <span class="va">analysis</span>,</span>
@@ -1006,7 +1009,7 @@ the scale-adaptive interaction test.</p>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">combined_plot</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
-<img src="TSENAT_files/figure-html/fig-2-scale-dependent-genes-1.png" class="r-plt" alt="**Figure 2:** Scale-dependent interaction analysis. GAM-identified genes showing significant q$  imes$condition effects (Hochberg-adjusted p &lt; 0.05)." width="98%"><p class="caption">
+<img src="TSENAT_files/figure-html/fig-2-scale-dependent-genes-1.png" class="r-plt" alt="**Figure 2:** Scale-dependent interaction analysis. GAM-identified genes showing significant q$   imes$condition effects (Hochberg-adjusted p &lt; 0.05)." width="98%"><p class="caption">
 <strong>Figure 2:</strong> Scale-dependent interaction analysis.
 GAM-identified genes showing significant q$ imes$condition effects
 (Hochberg-adjusted p &lt; 0.05).
@@ -1058,7 +1061,7 @@ and <code>threshold = 90</code> designates transcripts with support
 90% across bootstrap samples as robust switches. These parameters
 balance sensitivity (detecting switching) with specificity (avoiding
 false positives from noise).</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Multi-Q analysis: Test switching at different q values</span></span>
 <span><span class="va">analysis</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calculate_jis.html">calculate_jis</a></span><span class="op">(</span></span>
 <span>    <span class="va">analysis</span>,</span>
@@ -1075,7 +1078,7 @@ negative” indicates the transcript favors the same condition across all
 entropic indices, while “Mixed directions” indicates its direction of
 influence varies with scale, suggesting scale-dependent regulatory
 roles.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Retrieve gene switching tables</span></span>
 <span><span class="va">tables_result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/results.html">results</a></span><span class="op">(</span><span class="va">analysis</span>, type <span class="op">=</span> <span class="st">"switching_tables"</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -1207,7 +1210,7 @@ entropic indices and transcripts for each gene, providing robust,
 non-parametric estimates of transcript switching significance weighted
 by consistency across bootstrap replicates <span class="citation">(Efron
 and Tibshirani 1993)</span>.</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Generate multi-Q heatmaps for top 4 genes using S4 wrapper</span></span>
 <span><span class="fu"><a href="../reference/plot_jis_delta.html">plot_jis_delta</a></span><span class="op">(</span><span class="va">analysis</span>, n_genes <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
@@ -1241,7 +1244,7 @@ noisy or uncertain signal.</li>
 switch, allowing distinction between robust biological signals and
 artifacts of sampling variation.</p>
 <p>Finally we can visualize the isoform expression profiles.</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Generate transcript abundance heatmap</span></span>
 <span><span class="fu"><a href="../reference/plot_expression.html">plot_expression</a></span><span class="op">(</span><span class="va">analysis</span>, top_n <span class="op">=</span> <span class="fl">4</span>, metric <span class="op">=</span> <span class="st">"median"</span><span class="op">)</span></span></code></pre></div>
 <div class="figure">
@@ -1289,7 +1292,7 @@ are the probability values at position
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>
 is the entropic parameter).</p>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Computes pairwise information-theoretic distance (Tsallis divergence)</span></span>
 <span><span class="va">analysis</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calculate_divergence.html">calculate_divergence</a></span><span class="op">(</span><span class="va">analysis</span><span class="op">)</span></span></code></pre></div>
 <table class="table">
@@ -1332,7 +1335,7 @@ magnitude.</caption>
 </tr>
 </tbody>
 </table>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Compute effect sizes</span></span>
 <span><span class="va">analysis</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calculate_effect_sizes.html">calculate_effect_sizes</a></span><span class="op">(</span></span>
 <span>    <span class="va">analysis</span>,</span>
@@ -1466,7 +1469,7 @@ entropy at high q (emphasizing abundant isoforms) in another, revealing
 scale-dependent regulatory mechanisms. These genes are candidates for
 investigation of condition-specific splicing architecture and dynamic
 isoform switching.</p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Visualize the distribution of Tsallis divergence effect sizes across genes</span></span>
 <span><span class="va">plot_obj</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/plot_divergence_distribution.html">plot_divergence_distribution</a></span><span class="op">(</span></span>
 <span>    <span class="va">analysis</span>, </span>
@@ -1481,7 +1484,7 @@ sizes across genes. X-axis shows divergence values; y-axis shows gene
 density.
 </p>
 </div>
-<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Visualize q-spectrum curves for top 4 genes by significance</span></span>
 <span><span class="va">p_multi</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/plot_divergence_spectrum.html">plot_divergence_spectrum</a></span><span class="op">(</span></span>
 <span>    <span class="va">analysis</span>, </span>
@@ -1525,7 +1528,7 @@ This curve is the full signature of <strong>scale-dependent isoform
 complexity change</strong> — the pattern encodes which abundance scales
 (rare vs. abundant) are affected, and may reflect coordinate isoform
 switching.</p>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Visualize global divergence q-spectrum across all genes (aggregated)</span></span>
 <span><span class="co"># Plot is rendered directly by knitr (no file dependency)</span></span>
 <span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/plot_divergence_spectrum.html">plot_divergence_spectrum</a></span><span class="op">(</span><span class="va">analysis</span><span class="op">)</span></span>
@@ -1698,7 +1701,7 @@ Theory</em>, 60(7), 3797–3820. <a href="https://doi.org/10.1109/TIT.2014.23205
 <div class="section level3">
 <h3 id="session-information">Session Information<a class="anchor" aria-label="anchor" href="#session-information"></a>
 </h3>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/sessionInfo.html" class="external-link">sessionInfo</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; R version 4.5.3 (2026-03-11)</span></span>
 <span><span class="co">#&gt; Platform: x86_64-conda-linux-gnu</span></span>
@@ -1728,7 +1731,7 @@ Theory</em>, 60(7), 3797–3820. <a href="https://doi.org/10.1109/TIT.2014.23205
 <span><span class="co">#&gt;  [5] IRanges_2.44.0              S4Vectors_0.48.1           </span></span>
 <span><span class="co">#&gt;  [7] BiocGenerics_0.56.0         generics_0.1.4             </span></span>
 <span><span class="co">#&gt;  [9] MatrixGenerics_1.22.0       matrixStats_1.5.0          </span></span>
-<span><span class="co">#&gt; [11] ggplot2_4.0.3               TSENAT_0.99.35             </span></span>
+<span><span class="co">#&gt; [11] ggplot2_4.0.3               TSENAT_1.0.0               </span></span>
 <span><span class="co">#&gt; [13] kableExtra_1.4.0            BiocStyle_2.38.0           </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>

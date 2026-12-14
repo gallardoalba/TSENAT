@@ -40,18 +40,17 @@ should assess power for their own design.
 
 ### Installation
 
-The easiest way to install TSENAT is through Bioconda:
-
-``` r
-# Install from Bioconda
-conda install -c bioconda r-tsenat
-```
-
-To install the latest development version from GitHub:
+TSENAT is available from
+[Bioconductor](https://bioconductor.org/packages/TSENAT). Install it
+with `BiocManager`:
 
 ``` r
 
-remotes::install_github("gallardoalba/TSENAT")
+if (!require("BiocManager", quietly = TRUE)) {
+    install.packages("BiocManager")
+}
+
+BiocManager::install("TSENAT")
 ```
 
 ### Quick Start
@@ -1301,7 +1300,7 @@ sessionInfo()
 #>  [5] IRanges_2.44.0              S4Vectors_0.48.1           
 #>  [7] BiocGenerics_0.56.0         generics_0.1.4             
 #>  [9] MatrixGenerics_1.22.0       matrixStats_1.5.0          
-#> [11] ggplot2_4.0.3               TSENAT_0.99.35             
+#> [11] ggplot2_4.0.3               TSENAT_1.0.0               
 #> [13] kableExtra_1.4.0            BiocStyle_2.38.0           
 #> 
 #> loaded via a namespace (and not attached):

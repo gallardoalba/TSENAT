@@ -135,7 +135,6 @@ analysis <- build_analysis(
 )
 
 result <- TSENAT(analysis)
-#> Created output directory: tsenat_outputs
 #> 
 #> +============================================================+
 #> |          TSENAT: Tsallis Entropy Analysis Toolbox          |
@@ -249,11 +248,11 @@ result <- TSENAT(analysis)
 #> [RESULTS] Results Summary
 #> 
 #> [PERF] Performance
-#>   Total time ........... 44.6s
+#>   Total time ........... 36.3s
 #>   Slowest steps:
-#>     1. jackknife            18.3s (41.0%)
-#>     2. rank_transform_test  8.6s (19.4%)
-#>     3. sait_interaction     7.1s (15.8%)
+#>     1. jackknife            16.3s (45.1%)
+#>     2. sait_interaction     6.3s (17.3%)
+#>     3. rank_transform_test  5.1s (14.0%)
 #> 
 #> [OUTPUT] Output
 #>   Directory ........... tsenat_outputs
