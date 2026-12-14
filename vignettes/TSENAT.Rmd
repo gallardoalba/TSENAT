@@ -62,19 +62,6 @@ if (!require("BiocManager", quietly = TRUE)) {
 BiocManager::install("TSENAT")
 ```
 
-To install the latest development version from GitHub:
-
-```{r install-github, eval = FALSE}
-remotes::install_github("gallardoalba/TSENAT")
-```
-
-Alternatively, TSENAT can be installed through Bioconda:
-
-```{r install-bioconda, eval = FALSE}
-# Install from Bioconda
-conda install -c bioconda r-tsenat
-```
-
 ## Quick Start
 
 For users who want to see results quickly, here is a minimal workflow:
